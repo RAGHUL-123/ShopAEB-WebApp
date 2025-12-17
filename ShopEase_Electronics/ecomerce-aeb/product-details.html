@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopAEB – Product Details</title>
+    <link rel="stylesheet" href="product-details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- AMAZON STYLE NAVBAR -->
+<header class="navbar">
+    <div class="logo">ShopAEB</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search...">
+        <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDE IMAGES -->
+    <div class="image-section">
+        <img id="mainImg" src="images/iphone.jpg" class="main-image">
+
+        <div class="thumbnail-row">
+            <img src="images/iphone.jpg" class="thumb" onclick="changeImage(this)">
+            <img src="images/iphone-side.jpg" class="thumb" onclick="changeImage(this)">
+            <img src="images/iphone-back.jpg" class="thumb" onclick="changeImage(this)">
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="details-section">
+        <h2 id="pName">iPhone 15 – 128GB</h2>
+
+        <p class="rating">⭐⭐⭐⭐☆ (1,245 ratings)</p>
+
+        <h2 class="price">₹79,999</h2>
+
+        <hr>
+
+        <h3>About this item</h3>
+        <ul>
+            <li>A16 Bionic chip – extremely fast performance</li>
+            <li>6.1-inch Super Retina XDR display</li>
+            <li>48MP advanced dual-camera system</li>
+            <li>USB-C charging support</li>
+            <li>All-day battery life</li>
+        </ul>
+
+        <button class="cart-btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</div>
+
+<script src="product-details.js"></script>
+
+</body>
+</html>

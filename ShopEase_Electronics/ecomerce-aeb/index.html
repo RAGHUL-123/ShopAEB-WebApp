@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopAEB – Electronics Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">ShopAEB</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for Electronics, Gadgets...">
+        <button onclick="handleSearch()">
+            <i class="fa fa-search"></i>
+        </button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="products.html" class="nav-item">Products</a>
+        <a href="about.html" class="nav-item">About</a>
+        <a href="career.html" class="nav-item">Career</a>
+
+        <a href="cart.html" class="nav-item cart-link">
+            <i class="fa fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="cart-badge" id="cartCount">0</span>
+        </a>
+    </div>
+</header>
+
+
+<!-- HERO SECTION (Amazon style banner) -->
+<section class="hero">
+    <div class="hero-overlay">
+       <center> <h1>Big Savings on Electronics</h1>
+        <p>Up to 50% off on Mobiles, Laptops, Headphones & more</p>
+        <button class="hero-btn">Shop Deals</button></center>
+    </div>
+</section>
+<script>
+function handleSearch() {
+    const query = document.getElementById("searchInput").value.trim();
+    if (query !== "") {
+        localStorage.setItem("searchQuery", query);
+        window.location.href = "products.html";
+    }
+}
+</script>
+
+
+
+<!-- CATEGORY BOXES -->
+<div class="category-section">
+
+    <div class="category-box">
+        <h3>Mobiles</h3>
+        <img src="https://m.media-amazon.com/images/I/71geVdy6-OS._SX679_.jpg" alt="Mobiles">
+        <a href="mobiles.html" class="see-more">
+            <button class="shop-btn">Shop now</button>
+        </a>
+    </div>
+
+    <div class="category-box">
+        <h3>Laptops</h3>
+        <img src="https://m.media-amazon.com/images/I/71pKJ+Mjd8L._SX679_.jpg" alt="Laptops">
+        <a href="laptops.html" class="see-more">
+            <button class="shop-btn">Shop now</button>
+        </a>
+    </div>
+
+    <div class="category-box">
+        <h3>Headphones</h3>
+        <img src="https://m.media-amazon.com/images/I/618JO08cG+L._SY355_.jpg" alt="Headphones">
+        <a href="headphones.html" class="see-more">
+            <button class="shop-btn">Shop now</button>
+        </a>
+    </div>
+
+    <div class="category-box">
+        <h3>Appliances</h3>
+        <img src="https://imgs.search.brave.com/7d9CakHJS8I8RhnZPsoNxwmitXYK8oj4PZU6ibqk0Uc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS1waG90/by9raXRjaGVuLWFw/cGxpYW5jZXMtYmxl/bmRlci10b2FzdGVy/LWNvZmZlZS1tYWNo/aW5lLW1lYXQtZ2lu/ZGVyLW1pY3Jvd2F2/ZS1vdmVuLWtldHRs/ZS0zZF81MDUwODAt/MzQ0LmpwZz9zZW10/PWFpc19oeWJyaWQm/dz03NDAmcT04MA" alt="Appliances">
+        <a href="appliances.html" class="see-more">
+            <button class="shop-btn">Shop now</button>
+        </a>
+    </div>
+
+</div>
+
+
+
+<!-- TRENDING PRODUCTS -->
+<!-- TRENDING SECTION -->
+<section class="trending-section">
+    <h2 class="section-title">🔥 Trending Gadgets</h2>
+
+    <div class="product-grid" id="trendingProducts"></div>
+</section>
+
+
+<script src="script.js"></script>
+
+<section class="why-shop">
+    <h2>Why ShopAEB?</h2>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <i class="fa fa-truck"></i>
+            <h3>Fast Delivery</h3>
+            <p>Quick and reliable delivery across India.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fa fa-shield"></i>
+            <h3>Secure Payments</h3>
+            <p>100% secure transactions and data protection.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fa fa-tags"></i>
+            <h3>Best Prices</h3>
+            <p>Top deals on electronics and appliances.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="fa fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Customer support anytime you need help.</p>
+        </div>
+    </div>
+</section>
+<!-- TODAY'S DEALS -->
+<section class="deals-section">
+    <h2 class="section-title">⚡ Today’s Deals</h2>
+
+    <div class="deal-grid">
+        <div class="deal-card">
+            <img src="https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg">
+            <h3>iPhone 15</h3>
+            <p class="old-price">₹89,999</p>
+            <p class="new-price">₹79,999</p>
+            <button class="shop-btn">Grab Deal</button>
+        </div>
+
+        <div class="deal-card">
+            <img src="https://m.media-amazon.com/images/I/61JZqfGzLIL._AC_SY355_.jpg">
+            <h3>AirPods Max</h3>
+            <p class="old-price">₹59,999</p>
+            <p class="new-price">₹54,900</p>
+            <button class="shop-btn">Grab Deal</button>
+        </div>
+
+        <div class="deal-card">
+            <img src="https://m.media-amazon.com/images/I/41bzUofVNtL._SX300_SY300_QL70_FMwebp_.jpg">
+            <h3>ASUS Gaming Laptop</h3>
+            <p class="old-price">₹1,49,999</p>
+            <p class="new-price">₹1,29,999</p>
+            <button class="shop-btn">Grab Deal</button>
+        </div>
+    </div>
+</section>
+
+<section class="brands">
+    <h2>Top Brands</h2>
+
+    <div class="brand-row">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+        <img src="https://logos-world.net/wp-content/uploads/2020/04/Samsung-Logo-1993-2005.png" alt="Samsung">
+        <img src="https://logos-world.net/wp-content/uploads/2020/04/Sony-Logo.png" alt="Sony">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/ASUS_Logo.svg" alt="ASUS">
+        <img src="https://logos-world.net/wp-content/uploads/2022/07/Lenovo-Logo-2003.png" alt="Lenovo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP">
+    </div>
+</section>
+
+<section class="benefits">
+    <div>🚚 Free Delivery</div>
+    <div>🔁 Easy Returns</div>
+    <div>💳 Secure Payments</div>
+    <div>⭐ Trusted by Customers</div>
+</section>
+<section class="newsletter">
+    <h2>Get Exclusive Offers</h2>
+    <p>Subscribe to receive latest deals and discounts</p>
+    <input type="email" placeholder="Enter your email">
+    <button>Subscribe</button>
+</section>
+
+
+
+</body>
+</html>

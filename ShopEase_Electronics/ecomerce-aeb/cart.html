@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopAEB – Cart</title>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">ShopAEB</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search...">
+        <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDE CART ITEMS -->
+    <div class="cart-items" id="cartItems">
+        <h2>Your Cart</h2>
+    </div>
+
+    <!-- RIGHT SIDE SUMMARY BOX -->
+    <div class="summary-box">
+        <h3>Order Summary</h3>
+        <p id="totalItems">Items: 0</p>
+        <h2 id="totalAmount">Subtotal: ₹0</h2>
+        <button class="checkout-btn">Proceed to Buy</button>
+    </div>
+
+</div>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

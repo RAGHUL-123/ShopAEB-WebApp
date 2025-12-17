@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Headphones – ShopAEB</title>
+    <link rel="stylesheet" href="headphones.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">ShopAEB</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search headphones...">
+        <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a>
+    </div>
+</header>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+    <div class="banner-overlay">
+
+        <!-- OFFER BADGE -->
+        <div class="offer-badge">🔥 BEST DEAL</div>
+
+        <h1>Latest handphones</h1>
+        <p>Find the best deals on top-brand music</p>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown">
+            <div><span id="days">00</span><small>Days</small></div>
+            <div><span id="hours">00</span><small>Hours</small></div>
+            <div><span id="minutes">00</span><small>Mins</small></div>
+            <div><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+
+    </div>
+</section>
+<script>
+const offerEnd = new Date();
+offerEnd.setHours(offerEnd.getHours() + 48); // 48-hour offer
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = offerEnd - now;
+
+    if (diff <= 0) return;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+
+<div class="container">
+
+    <!-- FILTERS -->
+    <aside class="filters">
+        <h3>Filters</h3>
+
+        <h4>Price</h4>
+        <label><input type="checkbox" class="price-filter" value="2000"> Under ₹2,000</label><br>
+        <label><input type="checkbox" class="price-filter" value="5000"> Under ₹5,000</label><br>
+        <label><input type="checkbox" class="price-filter" value="10000"> Under ₹10,000</label><br>
+
+        <h4>Brand</h4>
+        <label><input type="checkbox" class="brand-filter" value="Sony"> Sony</label><br>
+        <label><input type="checkbox" class="brand-filter" value="JBL"> JBL</label><br>
+        <label><input type="checkbox" class="brand-filter" value="boAt"> boAt</label><br>
+        <label><input type="checkbox" class="brand-filter" value="Bose"> Bose</label><br>
+
+        <h4>Type</h4>
+        <label><input type="checkbox" class="type-filter" value="Wireless"> Wireless</label><br>
+        <label><input type="checkbox" class="type-filter" value="Wired"> Wired</label><br>
+    </aside>
+
+    <!-- PRODUCT LIST -->
+    <section class="product-area">
+        <h2>Headphones</h2>
+        <div class="product-grid" id="headphoneList"></div>
+    </section>
+
+</div>
+
+<script src="headphones.js"></script>
+
+</body>
+</html>

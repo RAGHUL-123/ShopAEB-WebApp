@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Payment – ShopAEB</title>
+
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <i class="fa fa-bolt"></i> ShopAEB
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</header>
+
+<!-- PAYMENT CONTAINER -->
+<div class="payment-container">
+
+    <!-- LEFT SECTION -->
+    <div class="payment-left">
+
+        <!-- ADDRESS -->
+        <div class="payment-box">
+            <h2>Delivery Address</h2>
+            <input type="text" placeholder="Full Name">
+            <input type="text" placeholder="Mobile Number">
+            <input type="text" placeholder="Address">
+            <div class="row">
+                <input type="text" placeholder="City">
+                <input type="text" placeholder="Pincode">
+            </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <!-- PAYMENT METHOD -->
+<div class="payment-box">
+    <h2>Payment Method</h2>
+
+    <!-- CARD -->
+    <label class="pay-option">
+        <input type="radio" name="pay" checked>
+        <i class="fa fa-credit-card"></i>
+        <span>Credit / Debit Card</span>
+    </label>
+
+    <!-- UPI -->
+    <label class="pay-option upi-option">
+        <input type="radio" name="pay">
+        <span class="upi-title">
+            <i class="fa fa-wallet"></i> UPI / Wallet
+        </span>
+
+        <!-- UPI APPS -->
+        <div class="upi-apps">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="GPay">
+            <img src="https://imgs.search.brave.com/NQKwNZrttyfkU0hhV-PrvXGsYu9YgnvfGvSxexrOujA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGhvbmVwZS5jb20v/d2Vic3RhdGljLzEy/NzAzL3N0YXRpYy8y/YTQ1MTgwODA4ZDc4/ZWYwOTdkYjAxMTg5/OTVkM2Y3Yy81NDYx/MC9waG90by5wbmc" alt="PhonePe">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png" alt="Paytm">
+            <img src="https://imgs.search.brave.com/sDZhabOYenbqCNluJFnavxPS_3yKaFyWBu4x-jSBMOU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMuc3RpY2twbmcu/Y29tL3RodW1icy82/MjdjYzY1ODFiMmUy/NjNiNDU2OTZhOTIu/cG5n" alt="BHIM">
+        </div>
+    </label> 
+
+    <!-- COD -->
+    <label class="pay-option">
+        <input type="radio" name="pay">
+        <i class="fa fa-money-bill"></i>
+        <span>Cash on Delivery</span>
+    </label>
+</div>
+
+
+    <!-- RIGHT SECTION -->
+    <div class="payment-right">
+
+        <div class="summary-box">
+            <h2>Order Summary</h2>
+
+            <div class="product-preview">
+                <img id="productImg">
+                <div>
+                    <p id="productName"></p>
+                    <p class="price" id="productPrice"></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p>Delivery: <span>FREE</span></p>
+            <p class="total">Total: <span id="totalAmount"></span></p>
+
+            <button class="pay-btn" onclick="payNow()">
+                Pay Securely
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+    <div class="success-box">
+        <i class="fa fa-check-circle"></i>
+        <h2>Payment Successful!</h2>
+        <p>Your order has been placed successfully 🎉</p>
+        <a href="index.html">Continue Shopping</a>
+    </div>
+</div>
+
+<script>
+// LOAD SELECTED PRODUCT
+const product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+if (product) {
+    document.getElementById("productImg").src = product.img;
+    document.getElementById("productName").innerText = product.name;
+    document.getElementById("productPrice").innerText = "₹" + product.price;
+    document.getElementById("totalAmount").innerText = "₹" + product.price;
+}
+
+// PAYMENT ACTION
+function payNow() {
+    document.getElementById("successModal").style.display = "flex";
+    localStorage.removeItem("selectedProduct");
+}
+</script>
+
+</body>
+</html>

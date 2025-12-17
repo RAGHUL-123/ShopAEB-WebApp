@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobiles – ShopAEB</title>
+    <link rel="stylesheet" href="mobiles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">ShopAEB</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search mobiles...">
+        <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a>
+    </div>
+</header>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+    <div class="banner-overlay">
+
+        <!-- OFFER BADGE -->
+        <div class="offer-badge">🔥 BEST DEAL</div>
+
+        <h1 class="banner-tittle">Latest Smartphones</h1>
+
+        <center><p class="banner-subtittle">Find the best deals on top-brand mobiles</p></center>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown">
+            <div><span id="days">00</span><small>Days</small></div>
+            <div><span id="hours">00</span><small>Hours</small></div>
+            <div><span id="minutes">00</span><small>Mins</small></div>
+            <div><span id="seconds">00</span><small>Secs</small></div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+const offerEnd = new Date();
+offerEnd.setHours(offerEnd.getHours() + 48); // 48-hour offer
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = offerEnd - now;
+
+    if (diff <= 0) return;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+
+<div class="container">
+
+    <!-- LEFT FILTERS -->
+    <aside class="filters">
+        <h3>Filters</h3>
+
+        <h4>Price</h4>
+        <label><input type="checkbox" class="price-filter" value="15000"> Under ₹15,000</label><br>
+        <label><input type="checkbox" class="price-filter" value="30000"> Under ₹30,000</label><br>
+        <label><input type="checkbox" class="price-filter" value="60000"> Under ₹60,000</label><br>
+
+        <h4>Brand</h4>
+        <label><input type="checkbox" class="brand-filter" value="Apple"> Apple</label><br>
+        <label><input type="checkbox" class="brand-filter" value="Samsung"> Samsung</label><br>
+        <label><input type="checkbox" class="brand-filter" value="OnePlus"> OnePlus</label><br>
+        <label><input type="checkbox" class="brand-filter" value="Xiaomi"> Xiaomi</label><br>
+    </aside>
+
+    <!-- RIGHT PRODUCT DISPLAY -->
+    <section class="product-area">
+        <h2>Mobiles</h2>
+        <div class="product-grid" id="mobileList"></div>
+    </section>
+
+</div>
+
+<script src="mobiles.js"></script>
+
+</body>
+</html>
